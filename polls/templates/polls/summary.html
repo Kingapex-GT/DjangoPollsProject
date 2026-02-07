@@ -1,0 +1,8 @@
+<h1>Survey Finished!</h1>
+<h3>Here is your history:</h3>
+<ul>
+    {% for item in history %}
+        <li><strong>{{ item.question }}</strong>: {{ item.answer }}</li>
+    {% endfor %}
+</ul>
+<a href="/survey/2/">Start Over</a>

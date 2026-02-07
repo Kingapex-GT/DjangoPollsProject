@@ -1,0 +1,13 @@
+<h1>{{ question.question_text }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {% for choice in question.choice_set.all %}
+        <div style="margin-bottom: 10px;">
+            <input type="radio" name="choice" value="{{ choice.id }}" id="choice{{ forloop.counter }}">
+            <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label>
+        </div>
+    {% endfor %}
+    <br>
+    <button type="submit">Submit and Next</button>
+</form>
